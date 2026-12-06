@@ -19,13 +19,9 @@ python3 -m http.server 8000    # any static server works; opening index.html dir
 
 Each `results-*.html` also carries the filter chips (`hx-swap-oob`) so the pressed state stays in sync.
 
-## Regenerate the fragments
+## Editing the data
 
-The fragments are generated from `cars.json`, so you never edit them by hand:
-
-```bash
-python3 build.py
-```
+The fragments in `partials/` are plain HTML files. To change a car, edit its `car-NN.html` and the cards in `results-*.html`.
 
 ## Limits of the static version
 
