@@ -1,0 +1,13 @@
+<article class="car-card" hx-get="partials/car-04.html" hx-target="#detail" hx-swap="innerHTML" tabindex="0">
+  <div class="car-card__photo"><img src="images/car-04.png" alt="Honda Civic, side view" loading="lazy" onerror="this.remove()"></div>
+  <div class="car-card__content">
+    <div class="car-card__title-block">
+      <h3 class="car-card__title text-title">Honda Civic</h3>
+      <p class="car-card__details text-caption">2024 · Petrol · 6.4 L/100 km</p>
+    </div>
+    <div class="car-card__price-row">
+      <span class="text-label-strong">$31,900</span>
+      <span class="stock-badge text-caption" data-status="sold-out">Sold out</span>
+    </div>
+  </div>
+</article><div class="chips" id="chips" hx-swap-oob="true"><button class="filter-chip text-body" aria-pressed="false" hx-get="partials/results-all.html" hx-target="#results" hx-swap="innerHTML swap:300ms">All</button><button class="filter-chip text-body" aria-pressed="false" hx-get="partials/results-available.html" hx-target="#results" hx-swap="innerHTML swap:300ms">Available</button><button class="filter-chip text-body" aria-pressed="false" hx-get="partials/results-low.html" hx-target="#results" hx-swap="innerHTML swap:300ms">Low stock</button><button class="filter-chip text-body" aria-pressed="true" hx-get="partials/results-sold-out.html" hx-target="#results" hx-swap="innerHTML swap:300ms">Sold out</button></div>

@@ -1,0 +1,63 @@
+/* Design tokens — source of truth: Figma file "Tokens" collection.
+   Rule: Figma variable `group/name`  ->  CSS custom property `--group-name`.
+   Change a value in Figma, change it here, nowhere else. */
+:root {
+  /* color */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f5f7;
+  --color-text: #1a1d23;
+  --color-text-muted: #5b6270;
+  --color-accent: #2d6cdf;
+  --color-border: #d9dde3;
+  --color-status-available: #14795a;
+  --color-status-low: #9a5b00;
+  --color-status-sold-out: #b3261e;
+
+  /* font */
+  --font-family-base: "DM Sans", system-ui, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-s: 14px;
+  --font-size-m: 16px;
+  --font-size-l: 20px;
+  --font-size-xl: 24px;
+  --font-weight-regular: 400;
+  --font-weight-strong: 600;
+
+  /* space (4px grid) */
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+
+  /* radius */
+  --radius-m: 12px;
+
+  /* shadow (Figma effect styles shadow/card, shadow/panel) */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.16);
+
+  /* motion — --motion-base must match hx-swap "swap:300ms" */
+  --motion-fast: 150ms;
+  --motion-base: 300ms;
+}
+
+/* Text styles (Figma text styles `text/<name>` -> class `.text-<name>`).
+   Line heights live in the styles, not in variables (4px grid: 16/20/24/28/32). */
+.text-page-title {
+  font: var(--font-weight-strong) var(--font-size-xl) / 32px var(--font-family-base);
+}
+.text-section-title {
+  font: var(--font-weight-strong) var(--font-size-l) / 28px var(--font-family-base);
+}
+.text-title {
+  font: var(--font-weight-strong) var(--font-size-m) / 24px var(--font-family-base);
+}
+.text-body {
+  font: var(--font-weight-regular) var(--font-size-s) / 20px var(--font-family-base);
+}
+.text-label-strong {
+  font: var(--font-weight-strong) var(--font-size-s) / 20px var(--font-family-base);
+}
+.text-caption {
+  font: var(--font-weight-regular) var(--font-size-xs) / 16px var(--font-family-base);
+}

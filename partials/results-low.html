@@ -1,0 +1,37 @@
+<article class="car-card" hx-get="partials/car-02.html" hx-target="#detail" hx-swap="innerHTML" tabindex="0">
+  <div class="car-card__photo"><img src="images/car-02.png" alt="Toyota RAV4 Hybrid, side view" loading="lazy" onerror="this.remove()"></div>
+  <div class="car-card__content">
+    <div class="car-card__title-block">
+      <h3 class="car-card__title text-title">Toyota RAV4 Hybrid</h3>
+      <p class="car-card__details text-caption">2024 · Hybrid · 5.8 L/100 km</p>
+    </div>
+    <div class="car-card__price-row">
+      <span class="text-label-strong">$41,500</span>
+      <span class="stock-badge text-caption" data-status="low">Low stock</span>
+    </div>
+  </div>
+</article><article class="car-card" hx-get="partials/car-05.html" hx-target="#detail" hx-swap="innerHTML" tabindex="0">
+  <div class="car-card__photo"><img src="images/car-05.png" alt="Hyundai Ioniq 5, side view" loading="lazy" onerror="this.remove()"></div>
+  <div class="car-card__content">
+    <div class="car-card__title-block">
+      <h3 class="car-card__title text-title">Hyundai Ioniq 5</h3>
+      <p class="car-card__details text-caption">2024 · Electric · 507 km range</p>
+    </div>
+    <div class="car-card__price-row">
+      <span class="text-label-strong">$64,000</span>
+      <span class="stock-badge text-caption" data-status="low">Low stock</span>
+    </div>
+  </div>
+</article><article class="car-card" hx-get="partials/car-09.html" hx-target="#detail" hx-swap="innerHTML" tabindex="0">
+  <div class="car-card__photo"><img src="images/car-09.png" alt="Mazda CX-5, side view" loading="lazy" onerror="this.remove()"></div>
+  <div class="car-card__content">
+    <div class="car-card__title-block">
+      <h3 class="car-card__title text-title">Mazda CX-5</h3>
+      <p class="car-card__details text-caption">2024 · Petrol · 7.0 L/100 km</p>
+    </div>
+    <div class="car-card__price-row">
+      <span class="text-label-strong">$39,600</span>
+      <span class="stock-badge text-caption" data-status="low">Low stock</span>
+    </div>
+  </div>
+</article><div class="chips" id="chips" hx-swap-oob="true"><button class="filter-chip text-body" aria-pressed="false" hx-get="partials/results-all.html" hx-target="#results" hx-swap="innerHTML swap:300ms">All</button><button class="filter-chip text-body" aria-pressed="false" hx-get="partials/results-available.html" hx-target="#results" hx-swap="innerHTML swap:300ms">Available</button><button class="filter-chip text-body" aria-pressed="true" hx-get="partials/results-low.html" hx-target="#results" hx-swap="innerHTML swap:300ms">Low stock</button><button class="filter-chip text-body" aria-pressed="false" hx-get="partials/results-sold-out.html" hx-target="#results" hx-swap="innerHTML swap:300ms">Sold out</button></div>

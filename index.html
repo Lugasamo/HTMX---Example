@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Car inventory (static)</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  </head>
+  <body>
+    <main class="screen">
+      <header class="screen__header">
+        <h1 class="text-page-title">Car inventory</h1>
+        <p class="text-caption">Static version: HTML fragments served as plain files, no backend</p>
+      </header>
+
+      <div class="toolbar">
+        <!-- chips are re-sent inside each results fragment (hx-swap-oob) so aria-pressed matches the filter -->
+        <div class="chips" id="chips">
+          <button
+            class="filter-chip text-body"
+            aria-pressed="true"
+            hx-get="partials/results-all.html"
+            hx-target="#results"
+            hx-swap="innerHTML swap:300ms"
+          >
+            All
+          </button>
+          <button
+            class="filter-chip text-body"
+            aria-pressed="false"
+            hx-get="partials/results-available.html"
+            hx-target="#results"
+            hx-swap="innerHTML swap:300ms"
+          >
+            Available
+          </button>
+          <button
+            class="filter-chip text-body"
+            aria-pressed="false"
+            hx-get="partials/results-low.html"
+            hx-target="#results"
+            hx-swap="innerHTML swap:300ms"
+          >
+            Low stock
+          </button>
+          <button
+            class="filter-chip text-body"
+            aria-pressed="false"
+            hx-get="partials/results-sold-out.html"
+            hx-target="#results"
+            hx-swap="innerHTML swap:300ms"
+          >
+            Sold out
+          </button>
+        </div>
+      </div>
+
+      <div class="screen__body">
+        <section
+          id="results"
+          class="results"
+          aria-live="polite"
+          hx-get="partials/results-all.html"
+          hx-trigger="load"
+          hx-swap="innerHTML swap:300ms"
+        ></section>
+        <aside id="detail" aria-label="Car detail">
+          <p class="detail-placeholder text-body">Select a car to see its details.</p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

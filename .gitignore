@@ -1,0 +1,7 @@
+# local tooling, not part of the site
+.vscode/
+.prettierrc
+.prettierignore
+node_modules/
+.DS_Store
+images/README.md

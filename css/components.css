@@ -1,0 +1,270 @@
+/* One block per Figma component (component name = class name).
+   Only consumes tokens from tokens.css: no raw colors, spacing, radii, shadows or timings. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--font-weight-regular) var(--font-size-s) / 20px var(--font-family-base);
+}
+
+/* ---------- page layout (screen: inventory-screen) ---------- */
+.screen {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-l);
+  display: grid;
+  gap: var(--space-l);
+}
+.screen__header p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.screen__header h1 {
+  margin: 0;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  align-items: center;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+.screen__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: var(--space-l);
+  align-items: start;
+}
+.results {
+  display: grid;
+  gap: var(--space-l);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  transition: opacity var(--motion-base);
+}
+/* htmx adds .htmx-swapping to the old content during "swap:300ms": fade it out before it is replaced */
+.results.htmx-swapping {
+  opacity: 0;
+}
+/* new content fades in */
+.results .car-card {
+  animation: fade-in var(--motion-base);
+}
+.empty {
+  color: var(--color-text-muted);
+}
+
+/* ---------- search-field  (state: default | focus | filled) ---------- */
+.search-field {
+  flex: 1 1 240px;
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  transition: border-color var(--motion-fast);
+}
+.search-field::placeholder {
+  color: var(--color-text-muted);
+}
+.search-field:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* ---------- filter-chip  (state: default | selected) ---------- */
+.filter-chip {
+  padding: var(--space-xs) var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast);
+}
+.filter-chip:hover {
+  border-color: var(--color-accent);
+}
+.filter-chip[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+/* ---------- stock-badge  (status: available | low | sold-out) — only the dot carries the status color ---------- */
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  color: var(--color-text);
+}
+.stock-badge::before {
+  content: "";
+  width: var(--space-s);
+  height: var(--space-s);
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+.stock-badge[data-status="available"]::before {
+  background: var(--color-status-available);
+}
+.stock-badge[data-status="low"]::before {
+  background: var(--color-status-low);
+}
+.stock-badge[data-status="sold-out"]::before {
+  background: var(--color-status-sold-out);
+}
+
+/* ---------- car-card  (status variants come from the nested stock-badge) ---------- */
+.car-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--motion-fast);
+}
+.car-card:hover {
+  box-shadow: var(--shadow-panel);
+}
+/* the card has no status of its own: it reads the nested stock-badge, so it cannot disagree with it after a refresh */
+.car-card:has(.stock-badge[data-status="sold-out"]) .car-card__photo {
+  opacity: 0.5;
+}
+.car-card__photo {
+  aspect-ratio: 278 / 158;
+  background: var(--color-surface);
+  transition: opacity var(--motion-base);
+}
+.car-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-m);
+}
+.car-card__title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.car-card__title {
+  margin: 0;
+}
+.car-card__details {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.car-card__price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+/* ---------- photo: fixed ratio on the wrapper, contain so the whole car is always visible ---------- */
+.car-card__photo img,
+.detail-panel__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ---------- button  (kind: primary; state: default | hover | disabled) ---------- */
+.button {
+  padding: var(--space-s) var(--space-m);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font: inherit;
+  font-weight: var(--font-weight-strong);
+  cursor: pointer;
+  transition: box-shadow var(--motion-fast);
+}
+.button:hover {
+  box-shadow: var(--shadow-card);
+}
+.button:disabled {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- detail-panel ---------- */
+.detail-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-panel);
+  animation: fade-in var(--motion-base);
+}
+.detail-panel.htmx-added {
+  opacity: 0;
+}
+.detail-panel__photo {
+  aspect-ratio: 358 / 202;
+  background: var(--color-surface-muted);
+}
+.detail-panel__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  padding: var(--space-l);
+}
+.detail-panel__header {
+  display: flex;
+  align-self: stretch;
+  justify-content: space-between;
+  align-items: center;
+}
+.detail-panel__header h2 {
+  margin: 0;
+}
+.detail-panel__specs {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--color-text-muted);
+}
+.detail-placeholder {
+  padding: var(--space-l);
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-m);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 900px) {
+  .screen__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
